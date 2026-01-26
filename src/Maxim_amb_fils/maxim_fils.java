@@ -40,5 +40,29 @@ public class maxim_fils {
         for (int i = 0; i < tamany; i++) {
             vector[i] = aleatori.nextInt(100);
         }
+        
+        FilMaxim[] fils = new FilMaxim[numFils];
+        int bloc = tamany / numFils;
+
+        
+        for (int i = 0; i < numFils; i++) {
+            int inici = i * bloc;
+            int fi = inici + bloc;
+            fils[i] = new FilMaxim(vector, inici, fi);
+            fils[i].start();
+        }
+
+     
+        int maximFinal = 0;
+        for (int i = 0; i < numFils; i++) {
+            fils[i].join();
+            if (fils[i].maxim > maximFinal) {
+                maximFinal = fils[i].maxim;
+            }
+        }
+
+        System.out.println("Valor màxim del vector: " + maximFinal);
+    }
+}
 
        
