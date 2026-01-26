@@ -20,7 +20,7 @@ public class FilSuma extends Thread {
         Scanner sc = new Scanner(System.in);
 
         // Cada fil demana el seu numero
-        System.out.print("Fil " + index + " - Introdueix un número N: ");
+        System.out.println("Fil " + index + " - Introdueix un numero N: ");
         int n = sc.nextInt();
 
         // Fer la suma
