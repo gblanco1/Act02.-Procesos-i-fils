@@ -1,17 +1,31 @@
 package Sumes_Parcials;
 
+import java.util.Scanner;
+
+
 public class main {
 
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
         // comprovar el numero de fils declarat als arguments
-        if (args.length != 1) {
-            System.out.println("Ús: java main <numero_fils>");
+        System.out.print("Introdueix el nombre de fils: ");
+        int numFils;
+
+        //convertir el argument de la consola a un int per a sapiguer el numero de fil
+        try {
+            numFils = Integer.parseInt(sc.nextLine());
+        } catch (NumberFormatException e) {
+            System.out.println("Has d'introduir un número enter vàlid.");
+            sc.close();
             return;
         }
 
-        //convertir el argument de la consola a un int per a sapiguer el numero de fil
-        int numFils = Integer.parseInt(args[0]);
+        if (numFils <= 0) {
+            System.out.println("El nombre de fils ha de ser major que 0.");
+            sc.close();
+            return;
+        }
 
         // guardar els fils totals amb un array
         FilSuma[] fils = new FilSuma[numFils];
