@@ -2,10 +2,7 @@ package Sumes_Parcials;
 
 import java.util.Scanner;
 
-/**
- * 
- * Clase fil que pideix un numero i fa la suma de (1 fins a N)
- */
+
 public class FilSuma extends Thread {
 
     private int index;

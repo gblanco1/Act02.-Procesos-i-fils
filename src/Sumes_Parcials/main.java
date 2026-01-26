@@ -1,8 +1,6 @@
 package Sumes_Parcials;
 
-/**
- * Programa principal per a calcular sumes parcials amb fils
- */
+
 public class main {
 
     public static void main(String[] args) {
