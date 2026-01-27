@@ -9,41 +9,47 @@ public class main {
 
         Scanner teclat = new Scanner(System.in);
 
-        System.out.print("Introdueix la mida del vector: ");
-        int midaVector = teclat.nextInt();
+        System.out.print("Mida del vector: ");
+        int mida = teclat.nextInt();
 
-        System.out.print("Introdueix el nombre de fils: ");
-        int nombreFils = teclat.nextInt();
+        System.out.print("Nombre de fils: ");
+        int filsNombre = teclat.nextInt();
 
-        int[] vectorNombres = new int[midaVector];
-        Random generadorAleatori = new Random();
+        int[] vector = new int[mida];
+        Random aleatori = new Random();
 
-        for (int i = 0; i < midaVector; i++) {
-            vectorNombres[i] = generadorAleatori.nextInt(100);
+        for (int i = 0; i < mida; i++) {
+            vector[i] = aleatori.nextInt(100);
         }
 
-        maxim_vectors[] fils = new maxim_vectors[nombreFils];
-        int midaBloc = midaVector / nombreFils;
-        int inici = 0;
+        maxim_vectors[] fils = new maxim_vectors[filsNombre];
 
-        for (int i = 0; i < nombreFils; i++) {
-            int fi = (i == nombreFils - 1) ? midaVector : inici + midaBloc;
-            fils[i] = new maxim_vectors(vectorNombres, inici, fi);
+        int bloc = mida / filsNombre;
+        int inici = 0;
+        int fi;
+
+        for (int i = 0; i < filsNombre; i++) {
+            if (i == filsNombre - 1) {
+                fi = mida;
+            } else {
+                fi = inici + bloc;
+            }
+            fils[i] = new maxim_vectors(vector, inici, fi);
             fils[i].start();
             inici = fi;
         }
 
-        int valorMaximTotal = Integer.MIN_VALUE;
+        int maximTotal = Integer.MIN_VALUE;
         int filMaxim = -1;
 
-        for (int i = 0; i < nombreFils; i++) {
+        for (int i = 0; i < filsNombre; i++) {
             fils[i].join();
-            if (fils[i].getValorMaxim() > valorMaximTotal) {
-                valorMaximTotal = fils[i].getValorMaxim();
+            if (fils[i].getMaxim() > maximTotal) {
+                maximTotal = fils[i].getMaxim();
                 filMaxim = i;
             }
         }
 
-        System.out.println("El valor màxim és: " + valorMaximTotal + " trobat pel fil " + filMaxim);
+        System.out.println("Maxim: " + maximTotal + " trobat pel fil " + filMaxim);
     }
 }
