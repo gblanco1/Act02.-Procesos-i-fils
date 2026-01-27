@@ -20,6 +20,7 @@ public class FilFibonacci extends Thread {
         if (numero < 2) {
             return numero;
         }
+        //fer el return del numero anterior + del numero de dos posicions anteriors
         return calcularFibonacci(numero - 1) + calcularFibonacci(numero - 2);
     }
 }

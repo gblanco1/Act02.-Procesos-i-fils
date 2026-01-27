@@ -11,7 +11,10 @@ public class main {
         System.out.println("Introdueix el nombre de fils:");
         int nombreFils = scanner.nextInt();
 
+        //array per guardar els resultas
         int[] resultats = new int[nombreFils];
+        
+      //array per guardar els fils
         FilFibonacci[] fils = new FilFibonacci[nombreFils];
 
 
