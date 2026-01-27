@@ -16,7 +16,7 @@ public class main {
         try {
             numFils = Integer.parseInt(sc.nextLine());
         } catch (NumberFormatException e) {
-            System.out.println("Has d'introduir un número enter vàlid.");
+            System.out.println("Has d'introduir un numero enter valid.");
             sc.close();
             return;
         }
