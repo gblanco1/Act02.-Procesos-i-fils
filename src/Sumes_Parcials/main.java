@@ -12,7 +12,7 @@ public class main {
         System.out.print("Introdueix el nombre de fils: ");
         int numFils;
 
-        //convertir el argument de la consola a un int per a sapiguer el numero de fil
+        //comprovar que el numero introduit sigo mes gran que 0 o un numero enter
         try {
             numFils = Integer.parseInt(sc.nextLine());
         } catch (NumberFormatException e) {
